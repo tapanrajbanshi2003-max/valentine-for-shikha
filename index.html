@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shikha 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: linear-gradient(135deg,#ffd1dc,#fff1f6);
+  overflow:hidden;
+}
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.card{
+  background:#fff;
+  width:92%;
+  max-width:420px;
+  padding:22px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.18);
+}
+h1{color:#ff4d6d;margin:8px 0}
+p{color:#444}
+button{
+  border:none;
+  border-radius:999px;
+  padding:12px 22px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+}
+.primary{background:#ff4d6d;color:#fff}
+.secondary{background:#e5e7eb}
+.hidden{display:none}
+
+/* roses */
+.rose{
+  position:fixed;
+  top:-50px;
+  font-size:22px;
+  animation: fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* duck */
+.duck{
+  width:120px;
+  animation: float 2s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+/* buttons area */
+.btns{position:relative;height:70px}
+#no{position:absolute;right:0}
+.gallery img{
+  width:110px;height:110px;object-fit:cover;
+  border-radius:14px;margin:6px
+}
+.gifts{
+  display:flex;justify-content:center;gap:14px;margin:10px 0
+}
+.gift{
+  width:80px;height:80px;
+  border-radius:14px;
+  background:#ffd1dc;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;cursor:pointer
+}
+.locked{opacity:.5;pointer-events:none}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic instrumental song (movie vibe) -->
+<audio id="bgm" loop>
+  <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-moment-112.mp3">
+</audio>
+
+<!-- Roses -->
+<script>
+for(let i=0;i<25;i++){
+  const r=document.createElement('div');
+  r.className='rose';
+  r.innerText='🌹';
+  r.style.left=Math.random()*100+'%';
+  r.style.animationDuration=5+Math.random()*5+'s';
+  document.body.appendChild(r);
+}
+</script>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="s1">
+  <div class="card">
+    <img class="duck" src="https://media.tenor.com/3YkK1xHk5m0AAAAC/duck-cute.gif">
+    <h1>Hey Shikhu 👋</h1>
+    <p>Ek chhota sa surprise hai…<br>neeche <b>Next</b> dabao 😊</p>
+    <button class="primary" onclick="go(1,2)">Next ></button>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen hidden" id="s2">
+  <div class="card">
+    <h1>Will you be my Valentine, Shikhu? 💖</h1>
+    <img id="panda" src="https://media.tenor.com/9I6M1R8kGvEAAAAC/panda-cute.gif" width="150">
+    <div class="btns">
+      <button id="yes" class="primary" onclick="yes()">Yes 💘</button>
+      <button id="no" class="secondary">No 🙃</button>
+    </div>
+    <p id="hint">Think carefully 😌</p>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen hidden" id="s3">
+  <div class="card">
+    <h1>Mujhe pata tha tum maan jaogi 💗</h1>
+    <img src="https://media.tenor.com/1nJk3mG8QxkAAAAC/panda-kiss.gif" width="180">
+    <button class="primary" onclick="go(3,4)">Next ></button>
+  </div>
+</div>
+
+<!-- SCREEN 4 GIFTS -->
+<div class="screen hidden" id="s4">
+  <div class="card">
+    <h1>Something for you 🎁</h1>
+    <div class="gifts">
+      <div class="gift" onclick="openBox(1)">🎁</div>
+      <div class="gift locked" id="g2" onclick="openBox(2)">🎁</div>
+      <div class="gift locked" id="g3" onclick="openBox(3)">🎁</div>
+    </div>
+    <p id="gtext">Ek-ek karke open karna 😉</p>
+  </div>
+</div>
+
+<!-- BOX 1 -->
+<div class="screen hidden" id="b1">
+  <div class="card">
+    <h1>Yahan tak aa gayi ho…</h1>
+    <p id="q"></p>
+    <button class="primary" onclick="nextQ()">Bilkul ❤️</button>
+    <button class="primary" onclick="nextQ()">Of course 😄</button>
+    <button class="primary" onclick="nextQ()">Hamesha 🫶</button>
+  </div>
+</div>
+
+<!-- BOX 2 -->
+<div class="screen hidden" id="b2">
+  <div class="card">
+    <h1>Memories 💕</h1>
+    <div class="gallery">
+      <div>Jalebi</div>
+      <img src="photo1.jpg">
+      <div>Pinku</div>
+      <img src="photo2.jpg">
+      <div>Gulab Jamun</div>
+      <img src="photo3.jpg">
+    </div>
+    <button class="primary" onclick="goBox(2,3)">Next ></button>
+  </div>
+</div>
+
+<!-- BOX 3 -->
+<div class="screen hidden" id="b3">
+  <div class="card">
+    <h1>For You 💌</h1>
+    <p style="font-size:15px">
+    Dekh… lagbhag 8 mahine se zyada ho gaye tujhse mile hue…<br>
+    Kabhi socha nahi tha tu itni achhi dost ban jaayegi…<br>
+    Sirf dost nahi… meri best friend, meri aadat ban jaayegi.<br><br>
+    Aaj tere bina man hi nahi lagta…<br>
+    Tere saath har pal filmi lagta hai —<br>
+    main hero aur tu heroine…<br><br>
+    Meri masoom Shikhu,<br>
+    meri part-time girlfriend 🫣<br>
+    aur full-time bestie ❤️
+    </p>
+    <p>— Tera Tapan 🌸</p>
+  </div>
+</div>
+
+<script>
+const bgm=document.getElementById('bgm');
+let grow=0;
+const no=document.getElementById('no');
+const yesBtn=document.getElementById('yes');
+const panda=document.getElementById('panda');
+const hint=document.getElementById('hint');
+
+no.addEventListener('mouseover',()=>{
+  bgm.play();
+  panda.src="https://media.tenor.com/2K7R8YyZyQYAAAAC/dog-sad.gif";
+  hint.innerText="Think again… 🥺";
+  grow++;
+  yesBtn.style.transform=`scale(${1+grow*0.15})`;
+  no.style.left=Math.random()*70+"%";
+  no.style.top=Math.random()*40+"px";
+});
+
+function yes(){
+  bgm.play();
+  go(2,3);
+}
+
+function go(a,b){
+  document.getElementById('s'+a).classList.add('hidden');
+  document.getElementById('s'+b).classList.remove('hidden');
+}
+
+function openBox(n){
+  document.getElementById('s4').classList.add('hidden');
+  document.getElementById('b'+n).classList.remove('hidden');
+}
+
+const qs=[
+"Mujhe chhodkar kabhi nahi jaogi? 🥺",
+"Mere saath life bhar bestie rahogi? 💕",
+"Chicken tikka khilwaogi na mujhe? 🍗",
+"Pinku ke saath milwaogi na mujhe? 🧸",
+"Pink promise? 🫰"
+];
+let qi=0;
+function nextQ(){
+  if(qi>=qs.length){
+    document.getElementById('b1').classList.add('hidden');
+    document.getElementById('s4').classList.remove('hidden');
+    document.getElementById('g2').classList.remove('locked');
+    document.getElementById('g3').classList.remove('locked');
+    return;
+  }
+  document.getElementById('q').innerText=qs[qi++];
+}
+
+function goBox(a,b){
+  document.getElementById('b'+a).classList.add('hidden');
+  document.getElementById('b'+b).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
